@@ -79,7 +79,7 @@ GEM
       public_suffix (>= 2.0.2, < 7.0)
     afm (0.2.2)
     ast (2.4.3)
-    azure-blob (0.5.9)
+    azure-blob (0.5.9.1)
       rexml
     azure-storage-common (2.0.4)
       faraday (~> 1.0)
