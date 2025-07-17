@@ -1,0 +1,16 @@
+<div id="new-folder-modal-container" data-controller="modal">
+  <div id="new-folder-modal" class="modal mds-container" data-modal-target="modal">
+    <div class="modal-content">
+      <span class="close" data-modal-target="close" data-action="click->modal#close">&times;</span>
+      <% if @context.org_id %>
+        <%= form_with(scope: "doc_info", url: org_create_folder_path(@context.org_id), id: "new_folder_form", class: "modal-form" ) do |form| %>
+          <%= form.label :folder_name %>
+          <%= form.text_field :folder_name %>
+          <%= form.hidden_field :path, value: @context.folder  %>
+          <%= form.hidden_field :org_id, value: @context.org_id  %>
+          <%= form.submit "Create Folder" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

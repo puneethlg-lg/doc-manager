@@ -1,0 +1,29 @@
+#!/bin/bash -e
+
+# Enable jemalloc for reduced memory usage and latency.
+if [ -z "${LD_PRELOAD+x}" ]; then
+    LD_PRELOAD=$(find /usr/lib -name libjemalloc.so.2 -print -quit)
+    export LD_PRELOAD
+fi
+
+# If running the rails server then create or migrate existing database
+if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+  ./bin/rails db:prepare --trace
+fi
+
+eval $(printenv | sed -n "s/^\([^=]\+\)=\(.*\)$/export \1=\2/p" | sed 's/"/\\\"/g' | sed '/=/s//="/' | sed 's/$/"/' | sed 's/\$/\\\$/g' | sed 's/`/\\`/g' >> /root/.bashrc)
+
+service ssh start
+
+# Start Sidekiq in the background
+bundle exec sidekiq &
+SIDEKIQ_PID=$!
+
+# Wait briefly to check if Sidekiq started successfully
+sleep 10
+if ! kill -0 $SIDEKIQ_PID 2>/dev/null; then
+  echo "Sidekiq failed to start. Exiting..."
+  exit 1
+fi
+
+exec "${@}"

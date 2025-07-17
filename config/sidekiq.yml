@@ -1,0 +1,8 @@
+# config/sidekiq.yml
+:concurrency: 15  # Total number of threads
+# With this configuration, Sidekiq will pull 3 jobs from critical,
+# then 2 from default, then 1 from low, and repeat
+:queues:
+  - [critical, 3]  # Higher weight (3) - processed more frequently
+  - [default, 2]   # Medium weight (2)
+  - [low, 1]       # Lower weight (1) - processed less frequently

@@ -1,0 +1,8 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @org %>
+
+<div>
+  <%= link_to "Edit this org", edit_org_path(@org) if admin_user? %> |
+  <%= link_to "Back to orgs", orgs_path %>
+</div>

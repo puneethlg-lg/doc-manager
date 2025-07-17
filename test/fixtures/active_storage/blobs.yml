@@ -1,0 +1,7 @@
+# fixtures/active_storage/blobs.yml
+first_upload_blob: <%= ActiveStorage::FixtureSet.blob filename: "first.pdf" %>
+second_upload_blob: <%= ActiveStorage::FixtureSet.blob filename: "second.png" %>
+first_pdf_blob: <%= ActiveStorage::FixtureSet.blob filename: "first.pdf" %>
+second_pdf_blob: <%= ActiveStorage::FixtureSet.blob filename: "second.pdf" %>
+first_archive_zip_blob: <%= ActiveStorage::FixtureSet.blob filename: "archive.zip" %>
+second_archive_zip_blob: <%= ActiveStorage::FixtureSet.blob filename: "archive2.zip" %>

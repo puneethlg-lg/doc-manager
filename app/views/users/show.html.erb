@@ -1,0 +1,29 @@
+<h3> User Info </h3>
+
+<div class="label-value-container">
+  <div class="label-value">
+    <strong>User Name:</strong>
+    <span><%= @user.name %></span>
+  </div>
+
+  <div class="label-value">
+    <strong>Vfi Track Id:</strong>
+    <span><%= @user.vfi_track_id %></span>
+  </div>
+
+  <div class="label-value">
+    <strong>Admin:</strong>
+    <span><%= @user.admin? ? "Yes" : "No" %></span>
+  </div>
+</div>
+
+<div class="vertical_space_20 button-container">
+  <%= link_to "Back to Users", org_users_path(@context.org) %> |
+  <%= link_to "Edit", edit_org_user_path(@context.org, @user) %> |
+  <%= button_to "Destroy User", org_user_path(@context.org, @user),
+                method: :delete,
+                class: "delete",
+                data: { turbo_confirm: "Are you sure you want to delete this user?" }
+  %>
+</div>
+

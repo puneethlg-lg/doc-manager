@@ -1,0 +1,10 @@
+sync_pdf_stitcher_queue_messages:
+  class: "SyncPdfStitcherQueueMessagesJob"
+  cron: "every 1 minutes"
+auto_update_broker_references:
+  class: "AutoUpdateBrokerReferencesJob"
+  cron: "every 1 hour"
+push_metrics:
+  class: "PushMetricsJob"
+  cron: "every 1 minutes"
+

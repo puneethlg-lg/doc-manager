@@ -1,0 +1,22 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+azure:
+  service: AzureBlob
+  storage_account_name: <%= ENV['AZURE_STORAGE_ACCOUNT']%>
+  container: doc-manager
+  use_managed_identities: true
+
+azurite:
+  service: AzureBlob
+  container: doc-manager
+  storage_account_name: devstoreaccount1
+  storage_access_key: "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw=="
+  storage_blob_host: http://host.docker.internal:10000/devstoreaccount1
+  #storage_blob_host: http://127.0.0.1:10000/devstoreaccount1
+  #storage_blob_host: http://localhost:10000/devstoreaccount1

@@ -1,0 +1,22 @@
+<% if @document_type.errors.any? %>
+  <div class="error-message">
+    <% @document_type.errors.full_messages.each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+<% end %>
+
+<%= form_with model: @document_type do |form| %>
+  <div class="vertical_space_20">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="button-container vertical_space_20">
+    <%= link_to "Back", document_types_path %> |
+    <% if @document_type.persisted? %>
+      <%= link_to "Show", document_type_path(@document_type) %> |
+    <% end %>
+    <%= form.submit %>
+  </div>
+<% end %>

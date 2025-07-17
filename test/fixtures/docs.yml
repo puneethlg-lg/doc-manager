@@ -1,0 +1,42 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: some_word_doc.docx
+  user: one
+  customer: one
+  metadata: {bl_number: 'any'}
+  path: "/"
+  broker_reference:
+two:
+  name: Excel.xls
+  user: two
+  customer: two
+  metadata: {}
+  path: "/"
+  broker_reference:
+pdf:
+  name: first.pdf
+  user: one
+  customer: one
+  metadata: {bl_number: '123456789'}
+  path: "/"
+  orgs:
+    - one
+zip:
+  name: archive.zip
+  user: two
+  customer: two
+  metadata: {bl_number: '987654321'}
+  path: "/"
+  broker_reference:
+  orgs:
+    - one
+both:
+  name: both
+  user: two
+  customer: two
+  metadata: { bl_number: 'MBOL123456' }
+  path: "/"
+  broker_reference:
+  orgs:
+    - one

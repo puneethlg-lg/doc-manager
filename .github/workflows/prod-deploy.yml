@@ -1,0 +1,28 @@
+name: Prod - Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to deploy
+        required: true
+        default: 1.0.
+env:
+  AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+  AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  HARBOR_PROD_PASSWORD: ${{ secrets.HARBOR_PROD_PASSWORD }}
+jobs:
+  deploy:
+    name: Deploy to prod
+    runs-on: ubuntu-latest
+    env:
+      RG: vfi-prod
+      APP_NAME: doc-manager-prod-app
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TAG: ${{ github.event.inputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v1
+      - name: Deploy App to Azure
+        uses: ./.github/actions/deploy-app

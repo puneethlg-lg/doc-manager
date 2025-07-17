@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "DocManager" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag "fonts-cdn" %>
+    <%= stylesheet_link_tag "foundations.min" %>
+    <%= stylesheet_link_tag "design-tokens-px.min" %>
+    <%= stylesheet_link_tag "icons" %>
+    <%= stylesheet_link_tag "application" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body id="Body" class="mds">
+    <script>0</script>
+
+    <div id="modal-portal">
+      <%= yield :modals %>
+    </div>
+
+    <header role="banner" class="mc-top-bar with-product-name">
+      <div class="logo-and-product">
+          <%= link_to root_path do %>
+            <div class="logo"></div>
+            <div class="product">Doc Manager</div>
+          <% end %>
+      </div>
+      <%= render "searchbar" %>
+    </header>
+    <div class="mds-container">
+      <div class="mds-grid">
+        <div class="mds-grid-col-1 mds-grid-col-span-1 mds-grid-row-1">
+          <%= render "sidebar" %>
+        </div>
+        <div class="mds-grid-col-2 mds-grid-col-span-10 mds-grid-row-1">
+
+          <p style="color: green"><%= notice %></p>
+          <p style="color: red"><%= flash[:error] %></p>
+
+          <%= yield %>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

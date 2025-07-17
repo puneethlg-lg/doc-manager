@@ -1,0 +1,54 @@
+# This compose file is if you wish to run the app in a standalone mode (without vfitrack).
+# We need to implement a manual login mode to be able to run the app in a standalone mode.
+services:
+  app:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    entrypoint: sh -c "exec /bin/bash"
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/rails
+    image: cip-doc-manager-app:local
+    env_file: ./.devcontainer/docker.env
+    ports:
+      - 3005:3005
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - db
+  db:
+    image: postgres:17.4-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    command: "postgres -c 'max_connections=500'"
+    environment:
+      POSTGRES_DB: doc_manager
+      POSTGRES_USER: doc_manager_admin
+      POSTGRES_PASSWORD: d0c-dud3
+    ports:
+      - "5432:5432"
+
+  redis:
+    platform: linux/amd64
+    image: redis:6
+    volumes:
+      - redis:/data
+    ports:
+      - 6379:6379
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    command: 'azurite --blobHost 0.0.0.0  --queueHost 0.0.0.0'
+    volumes:
+      - azurite:/data
+    ports:
+      - '10001:10001'
+      - '10000:10000'
+
+volumes:
+  postgres_data: {}
+  redis: {}
+  azurite: {}

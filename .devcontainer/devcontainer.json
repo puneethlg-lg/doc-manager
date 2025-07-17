@@ -1,0 +1,7 @@
+{
+  "name": "cip-doc-manager-app",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/rails",
+  "shutdownAction": "stopCompose"
+}

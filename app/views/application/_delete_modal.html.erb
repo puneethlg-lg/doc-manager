@@ -1,0 +1,24 @@
+<div id="delete-modal-container" data-controller="modal">
+  <div id="delete-modal" class="modal mds-container" data-modal-target="modal">
+    <div class="modal-content">
+      <span class="close" data-modal-target="close" data-action="click->modal#close">&times;</span>
+      <!-- this class is here for the margin -->
+      <div class="modal-form">
+        <h4>Delete Doc</h4>
+        <p>Are you sure you want to delete these items?</p>
+
+        <div class="modal-confirm-buttons">
+          <% if @context.org_id %>
+            <%= form_with(scope: "doc_info", method: "delete", url: org_delete_items_path(@context.org_id),
+                id: "delete-items", class: "modal-form" ) do |form| %>
+              <%= form.hidden_field :ids, id: "deleted-items-ids-container",
+                class: "id-container", data: { "controller": "input-container" } %>
+              <%= form.submit "Delete" %>
+              <button class="cancel-btn" data-action="click->modal#close">Cancel</button>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

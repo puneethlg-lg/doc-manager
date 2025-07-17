@@ -1,0 +1,15 @@
+<nav class="mds-tree-nav" role="navigation" aria-label="side navigation">
+  <ul>
+    <li class="mds-tree-nav--separator"></li>
+    <li><a href="<%= orgs_path %>"><span class="mi-20px mi-globe" ></span>Orgs</a></li>
+    <% if logged_in? %>
+      <% if admin_user? %>
+        <% if params[:org_id]  %>
+          <li><a href="<%= org_users_path(params[:org_id])%>"><span class="mi-20px mi-user" ></span>Users</a></li>
+        <% end %>
+        <li><a href="<%= document_types_path %>"><span class="mi-20px mi-package" ></span>Doc Types</a></li>
+      <% end %>
+      <li><a data-turbo-prefetch="false"  href="<%= logout_path %>"><span class="mi-20px mi-user" ></span>Logout</a></li>
+    <% end %>
+  </ul>
+</nav>

@@ -1,0 +1,32 @@
+<div id="<%= dom_id org %>">
+  <p>
+    <strong>Name:</strong>
+    <%= link_to org.name, org %>
+  </p>
+
+  <p>
+    <strong>Browse:</strong>
+    <a href="<%= org_docs_path(org.id) %>"><%= org.docs.count %> documents</a>
+  </p>
+
+  <p>
+    <strong>Uploadable Data</strong>
+    <table class="mds-table mds-table--zebra-stripes mds-table--vertical-lines-solid uploadable-data">
+      <thead>
+        <tr><th>Field Name</th><th>Type</th><th>Required?</th></tr>
+      </thead>
+      <tbody>
+        <% table_data = org.metadata_template.present? ? YAML.load(org.metadata_template) : {} %>
+
+        <% table_data.keys.each do |field| %>
+          <tr>
+            <td><%= field %></td>
+            <td><%= table_data[field]["type"] %></td>
+            <td><%= table_data[field]["required"] %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </p>
+
+</div>

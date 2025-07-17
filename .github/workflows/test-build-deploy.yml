@@ -1,0 +1,44 @@
+name: Test - Build & Deploy
+
+on:
+  workflow_dispatch:
+env:
+  AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+  AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  HARBOR_PROD_PASSWORD: ${{ secrets.HARBOR_PROD_PASSWORD }}
+jobs:
+  build:
+    name: Build Container
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the codebase
+        uses: actions/checkout@v4
+      - name: Login to Harbor Container Registry
+        uses: azure/docker-login@v2
+        with:
+          login-server: harbor.maersk.io
+          username: prod-harbor-robot@vfitrack+vfitrack
+          password: ${{ secrets.HARBOR_PROD_PASSWORD }}
+      - name: Build Docker Image for Harbor
+        run: |
+          docker build . -t harbor.maersk.io/vfitrack/cip-doc-manager-app:${{ github.sha }}
+      - name: Push Docker Image to Harbor Container Registry
+        run: |
+          docker push harbor.maersk.io/vfitrack/cip-doc-manager-app:${{ github.sha }}
+    outputs:
+      tag: ${{ steps.create_tag.outputs.tag }}
+  deploy:
+    name: Deploy to test
+    runs-on: ubuntu-latest
+    needs: build
+    env:
+      RG: vfi-test
+      APP_NAME: doc-manager-test-app
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID_NP }}
+      TAG: ${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v1
+      - name: Deploy App to Azure
+        uses: ./.github/actions/deploy-app

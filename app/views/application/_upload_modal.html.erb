@@ -1,0 +1,31 @@
+<div id="upload-modal-container" data-controller="modal">
+  <div id="upload-modal" class="modal mds-container" data-modal-target="modal">
+    <div class="modal-content">
+      <span class="close" data-modal-target="close" data-action="click->modal#close">&times;</span>
+      <div data-controller="tabs">
+        <div id="upload-tab" data-controller="upload"
+             class="modal-tab mds-container"
+             data-upload-upload-status-outlet="#upload-statuses"
+             data-upload-path-value="<%= @context.folder %>"
+             data-action="click->upload#trigger drop->upload#acceptFiles change->upload#hideUploadButton" style="display:block">
+
+          <div class="mds-grid mds-grid-cols-2">
+            <div id="upload-area">
+              <div class="drag-drop-area" role="button">
+                Drag Files to Upload or Click Here</div>
+                <input type="file" class="hidden" data-upload-target="fileInput" data-action="change->upload#acceptFiles" required=true/>
+              </div>
+              <div id="uploads-progress-container"></div>
+           </div>
+        </div>
+
+        <% if @context.org %>
+          <div class="mds-grid mds-grid-cols-2">
+            <%= render partial: "modal_metadata_form", locals: { url: org_docs_path(@context.org_id), id: "metadata-tab" } %>
+          </div>
+        <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

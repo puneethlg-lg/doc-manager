@@ -1,0 +1,28 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: User1
+  vfi_track_id: 1
+  orgs: one
+
+two:
+  name: User2
+  vfi_track_id: 2
+
+admin:
+  name: Admin
+  admin: true
+  vfi_track_id: 3
+  orgs: one
+
+regular:
+  name: Regular
+  admin: false
+  vfi_track_id: 4
+  orgs: one
+
+system:
+  name: system
+  admin: false
+  vfi_track_id: 5
+  orgs: one

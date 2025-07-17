@@ -1,0 +1,20 @@
+<div class="search-field-container">
+  <%= form_with(url: document_types_path, method: :get) do |form| %>
+    <div class="searchbar">
+      <%= form.text_field(:search, class: "search-field", value: params[:search], placeholder: "Search document types...") %>
+      <button type="submit"><i class="mi-20px mi-magnifying-glass"></i></button>
+    </div>
+  <% end %>
+</div>
+
+<div id="document-type-container" class="scrollable-table">
+  <%= render "document_types" %>
+</div>
+
+<div class="pagination">
+  <%= paginate @document_types if @document_types.present? %>
+</div>
+
+<div class="vertical_space_20">
+  <%= link_to "Add", new_document_type_path %>
+</div>

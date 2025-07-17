@@ -1,0 +1,76 @@
+<div id="<%= dom_id doc %>" class="label-value-container vertical_space_20">
+  <div class="label-value">
+    <strong>Name:</strong>
+    <span><%= doc.name %></span>
+  </div>
+
+  <div class="label-value">
+    <strong>Status:</strong>
+    <span><%= doc.status.humanize %></span>
+  </div>
+
+  <div class="label-value">
+    <strong>Path:</strong>
+    <span><%= doc.path %></span>
+  </div>
+
+  <div class="label-value">
+    <strong>Customer Number:</strong>
+    <span><%= doc.customer_number %></span>
+  </div>
+
+  <div class="label-value">
+    <strong>Broker Reference:</strong>
+    <span><%= doc.broker_reference %></span>
+  </div>
+
+  <% !doc.folder? && doc.metadata.each do |field, attributes| %>
+    <div class="label-value">
+      <strong><%= field.titleize %>:</strong>
+      <%= attributes %>
+    </div>
+  <% end %>
+
+  <div class="attachments">
+    <% if doc.uploaded_files.attached? %>
+      <p><strong>Current files:</strong></p>
+      <ul class="uploaded-files-list">
+        <% doc.uploaded_files.each do |file| %>
+          <li class="uploaded-file" style="list-style-type: none">
+          <% if file.content_type == "application/pdf" %>
+            <span class="mi-20px mi-file-pdf" style="vertical-align: sub"></span>
+            <%= link_to file.filename.to_s, rails_blob_url(file, disposition: "inline"), target: "_blank", data: { turbo_prefetch: false } %>
+          <% else %>
+            <span class="mi-20px mi-folder-minus" style="vertical-align: sub"></span>
+            <%= file.filename.to_s %>
+          <% end %>
+          <%= link_to rails_blob_url(file, disposition: "attachment", expires_in: 30.minutes), target: "_blank", data: { turbolinks: false } do %>
+            <span class="mi-20px mi-tray-arrow-down"></span>
+          <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</div>
+
+<div class="vertical_space_20">
+  <h5>Audit Trail</h5>
+  <table class="mds-table mds-table--zebra-stripes mds-table--vertical-lines-solid uploadable-data">
+    <thead>
+    <tr><th>Action</th><th>User</th><th>Occurred</th><th>Additional Info</th></tr>
+    </thead>
+    <tbody>
+    <% table_data = doc.events.order(:occurred_at) %>
+
+    <% table_data.each do |event| %>
+      <tr>
+        <td><%= event.action.humanize %></td>
+        <td><%= event.actor.name %></td>
+        <td><%= event.occurred_at %></td>
+        <td><%= event.additional_info %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

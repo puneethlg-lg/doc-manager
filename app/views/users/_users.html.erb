@@ -1,0 +1,24 @@
+<table id="users" class="mds-table mds-table--zebra-stripes mds-table--vertical-lines-solid">
+  <thead>
+  <tr>
+    <th>User Name</th>
+    <th>VFI Track Id</th>
+    <th>Admin</th>
+    <th>Actions</th>
+  </tr>
+  <thead>
+  <tbody>
+  <% @users.each do |user| %>
+    <tr>
+      <td><%= user.name %></td>
+      <td><%= user.vfi_track_id %></td>
+      <td><%= user.admin? ? "Yes" : "No" %></td>
+      <td>
+        <%= link_to "Show", org_user_path(@context.org, user) %> |
+        <%= link_to "Edit", edit_org_user_path(@context.org, user) %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+

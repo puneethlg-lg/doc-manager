@@ -1,0 +1,71 @@
+# This compose file assumes that you will also have setup vfitrack in local.
+# This uses the services that are available in vfitrack compose file like redis and azurite.
+services:
+  app:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    entrypoint: sh -c "exec /bin/bash"
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/rails
+    image: cip-doc-manager-app:local
+    networks:
+      doc-manager_local:
+      vfi-track_local:
+        aliases:
+          - doc-man-local
+    env_file: ./.devcontainer/docker.env
+    ports:
+      - 3005:3005
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - db
+      - selenium
+    environment:
+      - DOCKER=true
+  db:
+    image: postgres:17.4-alpine
+    networks:
+      - doc-manager_local
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    command: "postgres -c 'max_connections=500'"
+    environment:
+      POSTGRES_DB: doc_manager
+      POSTGRES_USER: doc_manager_admin
+      POSTGRES_PASSWORD: d0c-dud3
+    ports:
+      - "5432:5432"
+
+  selenium:
+    image: seleniarm/standalone-chromium:latest
+    ports:
+      - "4444:4444"
+    networks:
+      - doc-manager_local
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090" # Prometheus UI
+    networks:
+      - doc-manager_local
+    depends_on:
+      - app
+
+volumes:
+  postgres_data: {}
+
+# If you need to connect with vfitrack in local (fx to use the Login with vfitrack) .
+# Update vfi-track_local external to true.
+networks:
+  doc-manager_local:
+    external: false
+  vfi-track_local:
+    external: true

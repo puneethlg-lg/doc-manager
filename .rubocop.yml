@@ -1,0 +1,109 @@
+inherit_from: .rubocop_todo.yml
+
+AllCops:
+  SuggestExtensions:
+    rubocop-rails: false
+    rubocop-minitest: false
+    rubocop-capybara: false
+
+  NewCops: enable
+  Exclude:
+    - Rakefile
+    - db/**/*
+    - bin/**/*
+    - config/**/*
+    - lib/tasks/**/*
+    - vendor/**/*
+    - 'lib/gogoproto/gogo_pb.rb'
+    - 'lib/remote_pb.rb'
+    - 'lib/types_pb.rb'
+
+# Using Style/ClassAndModuleChildren to define Doc::Event as a class instead of nesting it inside a module.
+# Since Doc is an ActiveRecord model, it cannot be a module.
+# This ensures compatibility while maintaining the correct namespace.
+Style/ClassAndModuleChildren:
+  Enabled: false
+
+# We're happy to leave documentation up to the team.
+Style/Documentation:
+  Enabled: false
+
+# This is a great idea, but littering `.freeze` all over the codebase is
+# annoying.
+Style/MutableConstant:
+  Enabled: false
+
+# Double quotes let us add or remove interpolations without switching quote
+# styles, so they are a good default choice.
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+# Uniformity is king
+Style/TrailingCommaInArrayLiteral:
+  EnforcedStyleForMultiline: comma
+
+Style/TrailingCommaInHashLiteral:
+  EnforcedStyleForMultiline: comma
+
+Style/TrailingCommaInArguments:
+  EnforcedStyleForMultiline: comma
+
+# Allow use of $1, $2, etc.
+Style/PerlBackrefs:
+  Enabled: false
+
+# Leave policing complexity up to the team.
+Style/MultilineBlockChain:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/RescueModifier:
+  Enabled: false
+
+Layout/LineLength:
+  Max: 100
+
+Metrics/ClassLength:
+  Enabled: false
+
+Metrics/MethodLength:
+  Enabled: false
+
+Metrics/BlockLength:
+  Enabled: false
+
+Metrics/AbcSize:
+  Max: 35
+
+Metrics/CyclomaticComplexity:
+  Max: 9
+
+# We want to be able to show an argument as unused with _
+Naming/MethodParameterName:
+  Enabled: false
+
+Naming/VariableNumber:
+  Enabled: false
+
+Lint/MissingSuper:
+  Enabled: false
+
+Lint/DuplicateBranch:
+  IgnoreLiteralBranches: true
+
+Style/FloatDivision:
+  Enabled: false
+
+Style/OpenStructUse:
+  Enabled: false
+
+Metrics/PerceivedComplexity:
+  Max: 9
+
+Naming/PredicatePrefix:
+  Enabled: false
+
+Metrics/ParameterLists:
+  Enabled: false

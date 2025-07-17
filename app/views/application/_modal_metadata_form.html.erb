@@ -1,0 +1,26 @@
+<% metadata = @context.org.metadata_template ? YAML.load(@context.org.metadata_template) : {} %>
+  <%= form_with(scope: "doc_info", url: url, id: "upload-metadata" ) do |form| %>
+  <div class="modal-form">
+     <fieldset>
+        <legend>Required Document Info:</legend>
+        <% metadata.each do |field, attributes| %>
+         <div class="form-group">
+           <%= form.label field.to_sym %>
+           <%= form.text_field field.to_sym, required: attributes['required'] %>
+         </div>
+        <% end %>
+        <div class="form-group">
+          <%= form.label :customer_number %>
+          <%= form.select :customer_id,
+            Customer.active.order(:customer_number).pluck(:customer_number, :id),
+            { class: "form-control", id: "customer-select" } %>
+
+        </div>
+
+        <%= form.hidden_field :ids, id: "#{id}-ids-container", class: "id-container", data: { "controller": "input-container"  } %>
+        <%= form.hidden_field :path, value: @context.folder  %>
+        <%= form.hidden_field :org_id, value: @context.org_id  %>
+        <%= form.submit %>
+    </div>
+  <% end %>
+</fieldset>

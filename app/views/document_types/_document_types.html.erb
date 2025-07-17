@@ -1,0 +1,20 @@
+<table id="document_types" class="mds-table mds-table--zebra-stripes mds-table--vertical-lines-solid">
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Actions</th>
+  </tr>
+  <thead>
+  <tbody>
+  <% @document_types.each do |document_type| %>
+    <tr>
+      <td><%= document_type.name %></td>
+      <td>
+        <%= link_to "Show", document_type_path(document_type) %> |
+        <%= link_to "Edit", edit_document_type_path(document_type) %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+

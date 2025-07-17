@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Orgs" %>
+
+<h3>Orgs</h3>
+
+<div id="orgs">
+  <% @orgs.each do |org| %>
+    <%= render org %>
+  <% end %>
+</div>
+
+<%= link_to "New org", new_org_path if admin_user? %>

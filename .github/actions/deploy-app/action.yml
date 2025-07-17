@@ -1,0 +1,18 @@
+name: "Deploy to Azure"
+description: "Composition action for deploying the container to Azure."
+runs:
+  using: composite
+  steps:
+    - name: Login to Azure Cloud
+      uses: azure/login@v1
+      with:
+        creds: '{"clientId":"${{ env.AZURE_CLIENT_ID }}","clientSecret":"${{ env.AZURE_CLIENT_SECRET }}","subscriptionId":"${{ env.AZURE_SUBSCRIPTION_ID }}","tenantId":"${{ env.AZURE_TENANT_ID }}"}'
+    - name: Deploy this version on Azure Web App
+      shell: bash
+      run: |
+        docker login harbor.maersk.io -u prod-harbor-robot@vfitrack+vfitrack -p ${{env.HARBOR_PROD_PASSWORD}}
+        az resource update --ids /subscriptions/${{ env.AZURE_SUBSCRIPTION_ID }}/resourceGroups/${{ env.RG }}/providers/Microsoft.Web/sites/${{ env.APP_NAME }}/config/web --set properties.linuxFxVersion="DOCKER|harbor.maersk.io/vfitrack/cip-doc-manager-app:${{ env.TAG }}" -o none --force-string
+    - name: Log out of Azure.
+      shell: bash
+      run: |
+        az logout

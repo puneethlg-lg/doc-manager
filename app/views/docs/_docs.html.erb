@@ -1,0 +1,65 @@
+<table id="docs" class="mds-table mds-table--zebra-stripes mds-table--vertical-lines-solid">
+  <thead>
+    <tr>
+      <th class="mds-table__column--row-selector">Selected</th>
+      <th>Filename</th>
+      <th>Status</th>
+      <th>BL Number</th>
+      <th>Container number</th>
+      <th>Customer number</th>
+      <th>Broker Reference</th>
+      <th>Owner</th>
+      <th>Last Modified</th>
+      <th>Actions</th>
+    </tr>
+  <thead>
+  <tbody>
+    <% (@context.subfolders || []).each do |folder| %>
+    <tr data-controller="selectable-row" data-selectable-row-id-value="<%= folder.path %>"
+        data-selectable-row-type-value="folder"
+        data-selectable-row-input-container-outlet=".id-container">
+        <td><input data-action="input->selectable-row#select" data-selectable-row-target="row-selector" type="checkbox"></td>
+        <td><%= link_to folder.path, org_docs_path(@context.org_id, path: folder.path) %></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><%= folder.usernames %></td>
+        <td><%= folder.updated_at %></td>
+        <td></td>
+      </tr>
+    <% end %>
+    <% (@context.files || []).each do |doc| %>
+    <tr data-controller="selectable-row" data-selectable-row-id-value="<%= doc.id %>"
+        data-selectable-row-type-value="file"
+        data-selectable-row-input-container-outlet=".id-container">
+        <td class="mds-table__column--row-selector"><input data-action="input->selectable-row#select" data-selectable-row-target="row-selector" type="checkbox"></td>
+        <td><i class="fa-regular fa-bell"></i>
+          <% doc.uploaded_files.each do |file| %>
+            <% if file.content_type == "application/pdf" %>
+              <%= link_to display_filename(file.filename.to_s), rails_blob_url(file, disposition: "inline"), target: "_blank", title: file.filename.to_s, data: { turbo_prefetch: false } %>
+            <% else %>
+              <%= content_tag(:span, display_filename(file.filename.to_s), title: file.filename.to_s) %>
+            <% end %>
+            <%= link_to rails_blob_url(file, disposition: "attachment", expires_in: 30.minutes), target: "_blank", data: { turbolinks: false } do %>
+              <span class="mi-20px mi-tray-arrow-down"></span>
+            <% end %>
+            <br>
+          <% end %>
+        </td>
+        <td><%= doc.status.humanize %></td>
+        <td><%= doc.bl_number %></td>
+        <td><%= doc.container_number %></td>
+        <td><%= doc.customer_number %></td>
+        <td><%= doc.broker_reference %></td>
+        <td><%= doc.user.name %></td>
+        <td><%= doc.updated_at %></td>
+        <td>
+          <%= link_to "Show", org_doc_path(@context.org_id, doc.id) %>
+          | <%= link_to "Edit", edit_org_doc_path(@context.org, doc) %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

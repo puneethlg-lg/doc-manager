@@ -1,0 +1,10 @@
+<div id="add-metadata-modal-container" data-controller="modal">
+  <div id="add-metadata-modal" class="modal mds-container" data-modal-target="modal">
+    <div class="modal-content">
+      <span class="close" data-modal-target="close" data-action="click->modal#close">&times;</span>
+      <% if @context.org_id %>
+        <%= render partial: "modal_metadata_form", locals: { url: org_add_metadata_path(@context.org_id), id: "add-metadata" } %>
+      <% end %>
+    </div>
+  </div>
+</div>

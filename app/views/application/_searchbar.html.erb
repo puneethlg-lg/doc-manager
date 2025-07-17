@@ -1,0 +1,21 @@
+<div class="searchbar-container">
+  <% if @context.org_id %>
+    <!-- Main search (metadata) -->
+    <%= form_with(url: org_search_path(@context.org_id), method: :get) do |form| %>
+      <div class="searchbar">
+        <%= form.text_field(:search, class: "search-field", value: params[:search],
+              placeholder: "Search indexes...") %>
+        <button type="submit"><i class="mi-20px mi-magnifying-glass"></i></button>
+      </div>
+    <% end %>
+
+    <!-- Content search -->
+    <%= form_with(url: org_search_path(@context.org_id), method: :get) do |form| %>
+      <div class="searchbar" style="margin-top: 10px;">
+        <%= form.text_field(:content_search, class: "search-field",
+              value: params[:content_search], placeholder: "Search within document contents...") %>
+        <button type="submit"><i class="mi-20px mi-magnifying-glass"></i></button>
+      </div>
+    <% end %>
+  <% end %>
+</div>

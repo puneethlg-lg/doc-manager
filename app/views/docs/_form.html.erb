@@ -1,0 +1,88 @@
+<%= form_with(scope: "doc_info", model: doc, url: [@context.org, doc]) do |form| %>
+  <% if doc.errors.any? %>
+    <div class="error-message">
+      <h2><%= pluralize(doc.errors.count, "error") %> prohibited this doc from being saved:</h2>
+
+      <ul>
+        <% doc.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <% unless doc.has_pdf? %>
+      No PDF found. Click to upload one.
+      <div data-controller="upload">
+        <button type="button" class="tab-bar-button" data-action="upload#triggerFileInput">
+          <span class="mi-20px mi-paperclip"></span>
+          <p>Add File</p>
+        </button>
+
+        <%= form.file_field :uploaded_files,
+              multiple: false,
+              id: "upload_input",
+              class: "show-for-sr",
+              accept: "application/pdf",
+              data: {
+                upload_target: "fileInput",
+                action: "change->upload#hideUploadButton"
+              } %>
+      </div>
+    <% end %>
+
+    <div class="attachments">
+      <% if doc.uploaded_files.attached? %>
+        <p>Current files:</p>
+        <ul>
+          <% doc.uploaded_files.each_with_index do |file, index| %>
+            <li>
+              <%= link_to file.filename.to_s, url_for(file), target: "_blank" %><br>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name, disabled: true %>
+  </div>
+
+  <div>
+    <%= form.label :path, style: "display: block" %>
+    <%= form.text_field :path, disabled: true %>
+  </div>
+
+  <div>
+    <%= form.label :bl_number, style: "display: block" %>
+    <%= form.text_field :bl_number %>
+  </div>
+
+  <div>
+    <%= form.label :customer_number, style: "display: block" %>
+    <%= form.select :customer_id,
+          Customer.active.order(:customer_number).pluck(:customer_number, :id),
+          { class: "form-control", id: "customer-select" } %>
+  </div>
+
+  <div>
+    <%= form.label :container_number, style: "display: block" %>
+    <%= form.text_field :container_number %>
+  </div>
+
+  <div>
+    <%= form.label :broker_reference, style: "display: block";%>
+    <%= form.text_field :broker_reference %>
+  </div>
+
+  <div class="button-container vertical_space_20">
+    <%= link_to "Back to docs", org_docs_path(@context.org) %> |
+    <% if doc.persisted? %>
+      <%= link_to "Show this doc", org_doc_path(@context.org, doc) %> |
+    <% end %>
+    <%= form.submit %>
+  </div>
+<% end %>

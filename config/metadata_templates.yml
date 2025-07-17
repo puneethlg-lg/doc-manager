@@ -1,0 +1,8 @@
+Vandegrift:
+  metadata:
+    bl_number:
+      required: true
+      type: string
+    container_number:
+      required: false
+      type: string

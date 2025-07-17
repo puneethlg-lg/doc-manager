@@ -1,0 +1,50 @@
+# Make sure RUBY_VERSION matches the Ruby version in .ruby-version
+ARG RUBY_VERSION=3.3.3
+FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
+
+# Rails app lives here
+WORKDIR /rails
+
+# Install base packages
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+    build-essential \
+    curl \
+    ghostscript \
+    imagemagick \
+    libjemalloc2 \
+    libpq-dev \
+    libsnappy-dev \
+    libsnappy1v5 \
+    libvips \
+    pkg-config \
+    tesseract-ocr \
+    tesseract-ocr-eng && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+COPY config/image_magick_policy.xml /etc/ImageMagick-6/policy.xml
+
+# Set development environment
+ENV RAILS_ENV="development" \
+    BUNDLE_PATH="/usr/local/bundle" \
+    BUNDLE_WITHOUT=""
+
+# Install development dependencies
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y build-essential git pkg-config && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# Copy application code
+COPY . /rails/
+
+RUN bundle install
+
+# Entrypoint prepares the database.
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
+
+# Expose port 3005 for development
+EXPOSE 3005
+
+# Start the Rails server in development mode
+# CMD ["./bin/rails", "server", "-b", "0.0.0.0"]
+CMD ["exec", "bin/bash"]

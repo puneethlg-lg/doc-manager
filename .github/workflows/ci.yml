@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+env:
+  RAILS_ENV: test
+  RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
+
+jobs:
+  scan_ruby:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Scan for common Rails security vulnerabilities using static analysis
+        run: bin/brakeman --no-pager
+
+  scan_js:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Scan for security vulnerabilities in JavaScript dependencies
+        run: bin/importmap audit
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Lint code for consistent style
+        run: bin/rubocop -f github
+
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        ports: ["5432:5432"]
+        env:
+          POSTGRES_USER: doc_manager_admin
+          POSTGRES_PASSWORD: d0c-dud3
+          POSTGRES_DB: doc_manager_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Install packages
+        run: sudo apt-get update -qq && sudo apt-get install --no-install-recommends -y build-essential git pkg-config google-chrome-stable libpq-dev imagemagick tesseract-ocr tesseract-ocr-eng ghostscript
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Run docker build
+        run: docker build -t cip-doc-manager-app .
+
+      - name: Set up database
+        run: |
+          bin/rails db:setup
+
+      - name: Run unit tests
+        run: |
+          bin/rails db:setup 
+          bin/rails test
+
+      - name: Run system tests
+        run: |
+          bin/rails test:system
+
+      - name: Keep screenshots from failed system tests
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots
+          path: ${{ github.workspace }}/tmp/screenshots
+          if-no-files-found: ignore
+
+      - name: Checkout SonarQube Secrets
+        uses: actions/checkout@v4
+        with:
+          repository: 'Maersk-Global/github-actions'
+          token: ${{ secrets.EE_CHECKOUT_TOKEN }}
+          path: '.github/actions/'
+          ref: 'main'
+
+      - name: SonarQube Scan
+        uses: ./.github/actions/SonarQube
+        with:
+          host: ${{ secrets.MDN_SONARQUBE_HOST }}
+          login: ${{ secrets.MDN_SONARQUBE_TOKEN }}
+          projectKey: cip-doc-manager-app
+          # Way too many issue to fix. Set quality gate to false for now.
+          args: -Dsonar.qualitygate.wait=false

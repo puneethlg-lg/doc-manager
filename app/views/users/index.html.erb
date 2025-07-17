@@ -1,0 +1,20 @@
+<div class="search-field-container">
+  <%= form_with(url: org_users_path(@org), method: :get) do |form| %>
+    <div class="searchbar">
+      <%= form.text_field(:search, class: "search-field", value: params[:search], placeholder: "Search users...") %>
+      <button type="submit"><i class="mi-20px mi-magnifying-glass"></i></button>
+    </div>
+  <% end %>
+</div>
+
+<div id="users-container" class="scrollable-table">
+  <%= render "users" %>
+</div>
+
+<div class="pagination">
+  <%= paginate @users if @users.present? %>
+</div>
+
+<div class="vertical_space_20">
+  <%= link_to "Add new User", new_org_user_path %>
+</div>

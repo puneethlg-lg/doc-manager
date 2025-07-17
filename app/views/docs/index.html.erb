@@ -1,0 +1,45 @@
+<div>
+  <nav class="mds-breadcrumb" aria-label="breadcrumb">
+    <ol>
+      <li><%= link_to "Home", org_docs_path(@context.org_id, path: "/")  %></li>
+      <% parts = @context.folder.split("/").reject!(&:empty?) || []
+         parts.each do |path| %>
+            <li><%= link_to path, org_docs_path(@context.org_id, path: "/#{path}")  %></li>
+         <% end %>
+    </ol>
+  </nav>
+
+  <%= render "toolbar" %>
+
+  <div data-controller="filter">
+    <label for="status_filter">Filter by status:</label>
+    <select id="status_filter"
+            name="status"
+            data-action="filter#change"
+            data-filter-param="status">
+      <option value="">All statuses</option>
+      <% Doc.aasm.states.each do |state| %>
+        <option value="<%= state.name %>" <%= "selected" if params[:status] == state.name.to_s %>>
+          <%= state.name.to_s.humanize %>
+        </option>
+      <% end %>
+    </select>
+  </div>
+
+  <div id="docs-container" class="scrollable-table">
+    <%= render "docs" %>
+  </div>
+
+  <%= link_to "Back", org_docs_path(@context.org_id, path: @context.previous_folder) %>
+
+  <div class="pagination">
+    <%= paginate @docs if @docs.present? %>
+  </div>
+</div>
+
+<% content_for :modals do %>
+  <%= render "upload_modal" %>
+  <%= render "new_folder_modal" %>
+  <%= render "add_metadata_modal" %>
+  <%= render "delete_modal" %>
+<% end %>
