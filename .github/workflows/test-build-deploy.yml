@@ -39,6 +39,6 @@ jobs:
       TAG: ${{ github.sha }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v1
+        uses: actions/checkout@v4
       - name: Deploy App to Azure
         uses: ./.github/actions/deploy-app
