@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the codebase
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Login to Harbor Container Registry
         uses: azure/docker-login@v2
         with:
@@ -39,6 +39,6 @@ jobs:
       TAG: ${{ github.sha }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v1
+        uses: actions/checkout@v5
       - name: Deploy App to Azure
         uses: ./.github/actions/deploy-app
