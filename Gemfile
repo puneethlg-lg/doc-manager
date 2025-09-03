@@ -75,7 +75,7 @@ gem "omniauth-rails_csrf_protection", "~> 1.0"
 
 gem "rack-cors", "~> 2.0"
 
-gem "pg", "~> 1.5"
+gem "pg", "~> 1.6"
 
 gem "google-protobuf"
 gem "prometheus-client"
