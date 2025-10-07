@@ -81,6 +81,6 @@ gem "google-protobuf"
 gem "prometheus-client"
 gem "rename", "~> 1.1"
 # The latest sidekiq gem requires redis 7 which is currently not widely supported by azure.
-gem "sidekiq", "~> 6.5"
+gem "sidekiq", "~> 8.0"
 gem "sidekiq-cron"
 gem "snappy"
